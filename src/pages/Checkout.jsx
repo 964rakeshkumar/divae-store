@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { formatPrice, productBrand } from '../data/catalog'
 
 export default function Checkout() {
-  const { bagItems, clearBag } = useStore()
+  const { bagItems, bagTotal, clearBag } = useStore()
   const [placed, setPlaced] = useState(false)
 
   function handleSubmit(event) {
@@ -35,18 +36,15 @@ export default function Checkout() {
       <div className="wrap">
         <p className="eyebrow">Checkout</p>
         <h1>Secure checkout</h1>
-        <p className="lede">
-          Your details stay on this page until a payment provider is connected.
-        </p>
+        <p className="lede">Your details stay on this page until a payment provider is connected.</p>
 
         {bagItems.length === 0 ? (
-          <p className="empty">
-            Your bag is empty.{' '}
-            <Link to="/shop" style={{ color: 'var(--rosewood)' }}>
+          <div className="empty-state">
+            <p>Your bag is empty.</p>
+            <Link className="btn btn-ghost" to="/shop">
               Shop the collection
             </Link>
-            .
-          </p>
+          </div>
         ) : (
           <div className="checkout-grid" style={{ marginTop: 36 }}>
             <form onSubmit={handleSubmit}>
@@ -99,16 +97,14 @@ export default function Checkout() {
             <aside className="summary-card">
               <h2>Your bag</h2>
               {bagItems.map((item) => (
-                <p key={`${item.productId}-${item.shadeId}`}>
-                  {item.product.name} · <span className="placeholder">{item.shade.name}</span> ×{' '}
-                  {item.quantity}
+                <p key={[item.productId, item.shadeId, item.sizeId, item.colourId].join('-')}>
+                  {productBrand(item.product)?.name} · {item.product.name}
+                  {item.variant ? ` · ${item.variant}` : ''} × {item.quantity}
                   <br />
-                  <span className="placeholder">{item.product.price}</span>
+                  {formatPrice(item.product.price)}
                 </p>
               ))}
-              <p>
-                Total <span className="placeholder">[Total]</span>
-              </p>
+              <p>Total {formatPrice(bagTotal)}</p>
             </aside>
           </div>
         )}

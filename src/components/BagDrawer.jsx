@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { formatPrice, productBrand } from '../data/catalog'
+import { bagOrderMessage, whatsappUrl } from '../lib/whatsapp'
 import { IconClose } from './Icons'
 
 export default function BagDrawer() {
-  const { bagOpen, setBagOpen, bagItems, updateQuantity, removeFromBag } = useStore()
+  const { bagOpen, setBagOpen, bagItems, bagTotal, updateQuantity, removeFromBag } = useStore()
 
   return (
     <>
@@ -22,20 +24,27 @@ export default function BagDrawer() {
         </div>
         <div className="drawer-body">
           {bagItems.length === 0 ? (
-            <p className="empty">Your bag is empty. When you are ready, the collection is waiting.</p>
+            <div className="empty-state">
+              <p>Your bag is empty.</p>
+              <p>When you are ready, the collection is waiting.</p>
+              <Link className="btn btn-ghost" to="/shop" onClick={() => setBagOpen(false)}>
+                Browse the shop
+              </Link>
+            </div>
           ) : (
             bagItems.map((item) => (
-              <div className="bag-line" key={`${item.productId}-${item.shadeId}`}>
+              <div className="bag-line" key={[item.productId, item.shadeId, item.sizeId, item.colourId].join('-')}>
                 <img src={item.product.images[0]} alt="" />
                 <div>
                   <strong>{item.product.name}</strong>
-                  <p className="placeholder">{item.shade.name}</p>
-                  <p className="placeholder">{item.product.price}</p>
+                  <p>{productBrand(item.product)?.name}</p>
+                  {item.variant && <p>{item.variant}</p>}
+                  <p>{formatPrice(item.product.price)}</p>
                   <div className="qty">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
-                      onClick={() => updateQuantity(item.productId, item.shadeId, item.quantity - 1)}
+                      onClick={() => updateQuantity(item, item.quantity - 1)}
                     >
                       −
                     </button>
@@ -43,13 +52,13 @@ export default function BagDrawer() {
                     <button
                       type="button"
                       aria-label="Increase quantity"
-                      onClick={() => updateQuantity(item.productId, item.shadeId, item.quantity + 1)}
+                      onClick={() => updateQuantity(item, item.quantity + 1)}
                     >
                       +
                     </button>
                   </div>
                 </div>
-                <button type="button" onClick={() => removeFromBag(item.productId, item.shadeId)}>
+                <button type="button" onClick={() => removeFromBag(item)}>
                   Remove
                 </button>
               </div>
@@ -57,9 +66,17 @@ export default function BagDrawer() {
           )}
         </div>
         <div className="drawer-foot">
-          <p>
-            Total <span className="placeholder">[Total]</span>
-          </p>
+          <p>Total {formatPrice(bagTotal)}</p>
+          {bagItems.length > 0 && (
+            <a
+              className="btn btn-whatsapp"
+              href={whatsappUrl(bagOrderMessage(bagItems))}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Order on WhatsApp
+            </a>
+          )}
           <Link className="btn btn-primary" to="/checkout" onClick={() => setBagOpen(false)}>
             Secure checkout
           </Link>

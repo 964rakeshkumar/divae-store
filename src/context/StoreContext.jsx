@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { getProduct } from '../data/site'
+import { defaultSelection, getProductById, variantLabel } from '../data/catalog'
 
 const StoreContext = createContext(null)
 
@@ -10,6 +10,10 @@ function readStorage(key, fallback) {
   } catch {
     return fallback
   }
+}
+
+function lineKey(item) {
+  return [item.productId, item.shadeId || '', item.sizeId || '', item.colourId || ''].join('::')
 }
 
 export function StoreProvider({ children }) {
@@ -29,41 +33,30 @@ export function StoreProvider({ children }) {
 
   const bagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
-  function addToBag({ productId, shadeId, quantity = 1 }) {
+  function addToBag({ productId, shadeId = '', sizeId = '', colourId = '', quantity = 1 }) {
+    const next = { productId, shadeId, sizeId, colourId, quantity }
     setBag((current) => {
-      const match = current.find(
-        (item) => item.productId === productId && item.shadeId === shadeId,
-      )
+      const match = current.find((item) => lineKey(item) === lineKey(next))
       if (match) {
         return current.map((item) =>
-          item.productId === productId && item.shadeId === shadeId
-            ? { ...item, quantity: item.quantity + quantity }
-            : item,
+          lineKey(item) === lineKey(next) ? { ...item, quantity: item.quantity + quantity } : item,
         )
       }
-      return [...current, { productId, shadeId, quantity }]
+      return [...current, next]
     })
     setBagOpen(true)
   }
 
-  function updateQuantity(productId, shadeId, quantity) {
+  function updateQuantity(item, quantity) {
     setBag((current) =>
       current
-        .map((item) =>
-          item.productId === productId && item.shadeId === shadeId
-            ? { ...item, quantity }
-            : item,
-        )
-        .filter((item) => item.quantity > 0),
+        .map((entry) => (lineKey(entry) === lineKey(item) ? { ...entry, quantity } : entry))
+        .filter((entry) => entry.quantity > 0),
     )
   }
 
-  function removeFromBag(productId, shadeId) {
-    setBag((current) =>
-      current.filter(
-        (item) => !(item.productId === productId && item.shadeId === shadeId),
-      ),
-    )
+  function removeFromBag(item) {
+    setBag((current) => current.filter((entry) => lineKey(entry) !== lineKey(item)))
   }
 
   function toggleWishlist(productId) {
@@ -78,21 +71,31 @@ export function StoreProvider({ children }) {
     () =>
       bag
         .map((item) => {
-          const product = getProduct(item.productId)
+          const product = getProductById(item.productId)
           if (!product) return null
-          const shade =
-            product.shades.find((entry) => entry.id === item.shadeId) ||
-            product.shades[0]
-          return { ...item, product, shade }
+          const selection = {
+            shadeId: item.shadeId || defaultSelection(product).shadeId,
+            sizeId: item.sizeId || defaultSelection(product).sizeId,
+            colourId: item.colourId || defaultSelection(product).colourId,
+          }
+          return {
+            ...item,
+            ...selection,
+            product,
+            variant: variantLabel(product, selection),
+          }
         })
         .filter(Boolean),
     [bag],
   )
 
+  const bagTotal = bagItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
+
   const value = {
     bag,
     bagItems,
     bagCount,
+    bagTotal,
     wishlist,
     bagOpen,
     searchOpen,

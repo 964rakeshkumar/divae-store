@@ -1,7 +1,7 @@
-import { contact } from '../data/site'
+import { contact, whatsappNumber } from '../config'
 
 function isReady(value) {
-  return Boolean(value) && !value.startsWith('[')
+  return Boolean(value) && !String(value).startsWith('[')
 }
 
 function SocialLink({ href, label, external = true, pendingTitle }) {
@@ -25,6 +25,7 @@ function SocialLink({ href, label, external = true, pendingTitle }) {
 
 export default function ContactLinks() {
   const emailHref = isReady(contact.email) ? `mailto:${contact.email}` : ''
+  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : ''
 
   return (
     <>
@@ -40,9 +41,9 @@ export default function ContactLinks() {
         pendingTitle="Instagram link to be added"
       />
       <SocialLink
-        href={contact.whatsappUrl}
-        label={contact.whatsappNumber}
-        pendingTitle="WhatsApp link to be added"
+        href={whatsappHref}
+        label={whatsappNumber || '[WhatsApp number]'}
+        pendingTitle="WhatsApp number to be added"
       />
     </>
   )
@@ -50,6 +51,7 @@ export default function ContactLinks() {
 
 export function ContactDetails() {
   const emailHref = isReady(contact.email) ? `mailto:${contact.email}` : ''
+  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : ''
 
   return (
     <>
@@ -76,9 +78,9 @@ export function ContactDetails() {
         WhatsApp
         <br />
         <SocialLink
-          href={contact.whatsappUrl}
-          label={contact.whatsappNumber}
-          pendingTitle="WhatsApp link to be added"
+          href={whatsappHref}
+          label={whatsappNumber || '[WhatsApp number]'}
+          pendingTitle="WhatsApp number to be added"
         />
       </p>
     </>

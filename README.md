@@ -1,6 +1,6 @@
 # Divaé
 
-A website for Divaé, a new cosmetics brand, intended for **divaé.store**.
+A multi-brand women's store for **divaé.store**, selling cosmetics, clothing, footwear and accessories.
 
 ## Run locally
 
@@ -15,17 +15,26 @@ npm run dev
 npm run build
 ```
 
-Upload the `dist` folder to your host. Point the domain **divaé.store** (and `xn--diva-loa.store` if your registrar needs the Punycode form) at that host.
+This stays a static Vite app. Cloudflare Workers can keep serving `dist` with the current `wrangler.jsonc` setup.
 
-This is a single-page app. Configure the host to send unknown paths to `index.html`. A `_redirects` file is included for hosts that support it.
+## Add or edit catalogue items
 
-## Placeholders
+Do not edit components to add stock. Use the data files:
 
-Product names, prices, shades, ingredients, photography notes, contact email, Instagram and WhatsApp are clearly marked until real details are ready. Do not publish invented reviews, certifications or claims.
+- `src/data/categories.js` — the four worlds and their sub-items
+- `src/data/brands.js` — sample houses
+- `src/data/products.js` — products, prices, shades, sizes and colours
+- `src/config.js` — store details and the WhatsApp number
+
+Brand names, prices and pictures in the current catalogue are clearly fake placeholders. Do not publish real brand names or logos until they are confirmed.
+
+## WhatsApp orders
+
+Set `whatsappNumber` in `src/config.js` with digits only, including the country code. The product page and bag then open WhatsApp with the product, house, size or shade, and price already filled in.
 
 ## Features
 
-- Home, Shop, product pages, Our Story, Contact and Policies
-- Shopping bag, checkout preview, search, wishlist
-- Filters for Lips, Face, Eyes and Skin
-- Layout designed for phones and larger screens
+- Four category tabs, mega menu, mobile bottom navigation and filter sheets
+- Shop by Brand with search and A–Z listing
+- Filters, sorting, search, wishlist, bag and empty states
+- Product pages and WhatsApp ordering

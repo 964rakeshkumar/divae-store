@@ -1,4 +1,4 @@
-import { storyImage } from '../data/site'
+import { storyImage } from '../data/catalog'
 
 export default function Story() {
   return (
@@ -6,7 +6,7 @@ export default function Story() {
       <div className="wrap">
         <div className="page-split">
           <div className="split-image">
-            <img src={storyImage} alt="A quiet beauty portrait" />
+            <img src={storyImage} alt="Placeholder portrait photography" />
           </div>
           <div>
             <p className="eyebrow">Our Story</p>
@@ -16,8 +16,9 @@ export default function Story() {
               make getting ready feel like a moment of care.
             </p>
             <p className="lede">
-              We are a new house. The first collection is still taking shape, and every piece will
-              be introduced with the same care we hope you feel when you use it.
+              The house now gathers cosmetics, clothing, footwear and accessories from several
+              sample labels. Each piece is introduced with the same care we hope you feel when you
+              use it.
             </p>
           </div>
         </div>
@@ -26,23 +27,19 @@ export default function Story() {
           <article className="value-card">
             <p className="eyebrow">Warmth</p>
             <h3>A trusted friend</h3>
-            <p>
-              We speak plainly and kindly. Beauty should feel inviting, never loud.
-            </p>
+            <p>We speak plainly and kindly. Getting ready should feel inviting, never loud.</p>
           </article>
           <article className="value-card">
             <p className="eyebrow">Grace</p>
             <h3>Your own light</h3>
-            <p>
-              Colour and care should sit softly. The aim is to feel like yourself, only more at ease.
-            </p>
+            <p>Colour, cloth and care should sit softly. The aim is to feel like yourself, only more at ease.</p>
           </article>
           <article className="value-card">
             <p className="eyebrow">Honesty</p>
             <h3>Only what is true</h3>
             <p>
-              We share what we know, and we wait to share what is not yet confirmed. No borrowed
-              claims. No borrowed praise.
+              Sample brands and placeholder pictures stay clearly marked until the real houses are
+              confirmed.
             </p>
           </article>
         </div>

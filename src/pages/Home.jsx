@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
-import { heroImage, products, ritualImage, storyImage } from '../data/site'
+import { categories } from '../data/categories'
+import { heroImage, products, ritualImage, storyImage } from '../data/catalog'
 
 export default function Home() {
-  const bestsellers = products.filter((product) => product.bestseller)
+  const bestsellers = products.filter((product) => product.bestseller).slice(0, 8)
   const [email, setEmail] = useState('')
   const [signedUp, setSignedUp] = useState(false)
 
@@ -17,19 +18,41 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img src={heroImage} alt="Close-up beauty photography" />
+        <img src={heroImage} alt="Placeholder editorial photography" />
         <div className="hero-copy">
           <p className="eyebrow" style={{ color: 'var(--gold)' }}>
             Divaé
           </p>
-          <h1>Beauty, in your own light</h1>
+          <h1>Many houses. One wardrobe.</h1>
           <Link className="btn btn-light" to="/shop">
-            Shop the Collection
+            Shop the collection
           </Link>
         </div>
       </section>
 
       <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">The houses</p>
+              <h2>Shop by world</h2>
+            </div>
+            <Link className="btn btn-ghost" to="/brands">
+              Shop by Brand
+            </Link>
+          </div>
+          <div className="category-worlds">
+            {categories.map((category) => (
+              <Link className="world-card" key={category.id} to={`/shop?category=${category.slug}`}>
+                <p className="eyebrow">{category.name}</p>
+                <h3>{category.short}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
             <div>
@@ -51,18 +74,18 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap story-band">
           <div className="frame">
-            <img src={storyImage} alt="Soft beauty portrait" />
+            <img src={storyImage} alt="Placeholder portrait photography" />
           </div>
           <div>
             <p className="eyebrow">Our story</p>
             <h2>A quieter way to get ready</h2>
             <p className="lede">
-              Divaé began with a simple wish: to make beauty feel like care. We speak to you as a
-              friend would — warmly, honestly, and without hurry.
+              Divaé began as a beauty house and now gathers cosmetics, clothing, footwear and
+              accessories from several sample labels.
             </p>
             <p className="lede">
-              The first collection is still taking shape. Product names, shades and prices will
-              appear here as they are confirmed.
+              Brand names, prices and pictures on this site are placeholders until the real houses
+              are confirmed.
             </p>
             <Link className="btn btn-ghost" to="/story">
               Read our story
@@ -82,7 +105,7 @@ export default function Home() {
             </p>
           </div>
           <div className="frame">
-            <img src={ritualImage} alt="Close-up skincare ritual" />
+            <img src={ritualImage} alt="Placeholder skincare photography" />
           </div>
         </div>
       </section>

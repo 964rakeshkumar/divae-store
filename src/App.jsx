@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import ScrollToTop from './components/ScrollToTop'
 import { StoreProvider } from './context/StoreContext'
+import Brands from './pages/Brands'
 import Checkout from './pages/Checkout'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
@@ -26,6 +27,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
+            <Route path="/brands" element={<Brands />} />
             <Route path="/product/:slug" element={<ProductRoute />} />
             <Route path="/story" element={<Story />} />
             <Route path="/contact" element={<Contact />} />
