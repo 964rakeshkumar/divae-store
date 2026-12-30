@@ -40,7 +40,7 @@ body {
   color: var(--ink);
   background: var(--ivory);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.7;
   letter-spacing: 0.01em;
@@ -115,8 +115,9 @@ p {
 
 .logo {
   font-family: var(--serif);
-  font-size: 1.85rem;
-  letter-spacing: 0.12em;
+  font-size: 1.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--rosewood);
   justify-self: center;
   grid-column: 2;
@@ -143,19 +144,23 @@ p {
   justify-content: center;
   gap: 28px;
   min-height: var(--nav);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   align-items: center;
 }
 
 .nav-desktop a,
 .mega-trigger {
-  color: var(--rosewood-soft);
-  transition: color var(--ease);
-  letter-spacing: 0.14em;
+  color: var(--rosewood);
+  transition: color var(--ease), box-shadow var(--ease);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.74rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 0 4px;
+  border-bottom: 1.5px solid transparent;
 }
 
 .nav-desktop a:hover,
@@ -163,6 +168,7 @@ p {
 .mega-trigger:hover,
 .mega-trigger.open {
   color: var(--rosewood);
+  border-bottom-color: var(--gold);
 }
 
 .mega-menu {
@@ -204,6 +210,7 @@ p {
 .mega-links a,
 .mega-brand {
   color: var(--rosewood);
+  font-weight: 500;
 }
 
 .mega-brands {
@@ -273,15 +280,16 @@ main {
 }
 
 .eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--rosewood-soft);
   margin-bottom: 14px;
 }
 
 .lede {
-  color: var(--muted);
+  color: var(--rosewood-soft);
   max-width: 38rem;
 }
 
@@ -292,9 +300,10 @@ main {
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background var(--ease), color var(--ease), border-color var(--ease),
@@ -469,8 +478,13 @@ main {
 
 .product-meta p {
   margin: 0;
-  color: var(--muted);
+  color: var(--rosewood-soft);
   font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.product-meta .eyebrow {
+  color: var(--rosewood-soft);
 }
 
 .story-band {
@@ -560,13 +574,15 @@ main {
 }
 
 .chip {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(92, 46, 50, 0.28);
   border-radius: 999px;
   padding: 8px 16px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.74rem;
-  color: var(--rosewood-soft);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--rosewood);
+  background: var(--white);
   transition: background var(--ease), color var(--ease), border-color var(--ease);
 }
 
@@ -719,9 +735,10 @@ button.chip:hover {
 
 .field label {
   font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--rosewood);
 }
 
 .policy-nav {
@@ -900,24 +917,43 @@ button.chip:hover {
   color: var(--ivory);
 }
 
+.site-footer h2 {
+  font-weight: 600;
+}
+
+.site-footer h3 {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .site-footer a,
 .site-footer .placeholder {
-  color: var(--blush);
+  color: var(--ivory);
+  font-weight: 400;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--gold);
 }
 
 .footer-links {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .footer-base {
-  border-top: 1px solid rgba(251, 246, 241, 0.16);
+  border-top: 1px solid rgba(251, 246, 241, 0.22);
   padding-top: 18px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  color: var(--blush);
-  font-size: 0.88rem;
+  color: rgba(251, 246, 241, 0.9);
+  font-size: 0.9rem;
+  font-weight: 400;
 }
 
 .empty {
@@ -989,29 +1025,6 @@ button.chip:hover {
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
   padding: 12px 0 14px;
-}
-
-.category-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.category-tab {
-  text-align: center;
-  padding: 10px 8px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--rosewood-soft);
-  border-bottom: 2px solid transparent;
-  transition: color var(--ease), border-color var(--ease), background var(--ease);
-}
-
-.category-tab.active,
-.category-tab:hover {
-  color: var(--rosewood);
-  border-bottom-color: var(--gold);
 }
 
 .chip-scroller {
@@ -1094,8 +1107,10 @@ button.chip:hover {
 .shop-sort select,
 .filter-group select {
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(92, 46, 50, 0.28);
   background: var(--white);
+  color: var(--ink);
+  font-weight: 400;
   padding: 12px 14px;
 }
 
@@ -1104,9 +1119,10 @@ button.chip:hover {
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--rosewood);
 }
 
 .filter-toggle {
@@ -1141,15 +1157,17 @@ button.chip:hover {
 
 .filter-group legend {
   width: 100%;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--rosewood);
   margin-bottom: 8px;
 }
 
 .result-count {
-  color: var(--muted);
+  color: var(--rosewood-soft);
+  font-weight: 500;
   margin-bottom: 18px;
 }
 
@@ -1208,7 +1226,8 @@ button.chip:hover {
 }
 
 .product-page .eyebrow a {
-  color: var(--gold-deep);
+  color: var(--rosewood);
+  font-weight: 500;
 }
 
 .btn-whatsapp {
@@ -1323,9 +1342,10 @@ button.chip:hover {
     display: grid;
     justify-items: center;
     gap: 4px;
-    color: var(--rosewood-soft);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    color: var(--rosewood);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     position: relative;
     min-height: 48px;
@@ -1344,20 +1364,10 @@ button.chip:hover {
     padding-bottom: 96px;
   }
 
-  .category-tabs {
-    display: flex;
-    overflow-x: auto;
-    grid-template-columns: none;
-  }
-
-  .category-tab {
-    flex: 0 0 auto;
-    padding: 10px 14px;
-  }
-
   .logo {
     justify-self: center;
-    font-size: 1.55rem;
+    font-size: 1.65rem;
+    font-weight: 600;
     grid-column: auto;
   }
 
@@ -1387,9 +1397,11 @@ button.chip:hover {
   }
 
   .mobile-nav a {
-    letter-spacing: 0.16em;
+    color: var(--rosewood);
+    font-weight: 500;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-size: 0.82rem;
+    font-size: 0.88rem;
   }
 
   .hero {
