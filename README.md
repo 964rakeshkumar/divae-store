@@ -15,7 +15,17 @@ npm run dev
 npm run build
 ```
 
-This stays a static Vite app. Cloudflare Workers can keep serving `dist` with the current `wrangler.jsonc` setup.
+This stays a Vite app. Cloudflare Workers serve `dist` and the `/api/chat` shopping assistant from `wrangler.jsonc`.
+
+For the assistant while developing, run the Worker in one terminal and the Vite app in another:
+
+```bash
+npm run build
+npm run dev:api
+npm run dev
+```
+
+Workers AI has no local simulator. After `npx wrangler login`, `wrangler dev` calls the real model. The model name is in `src/chat-config.js`.
 
 ## Add or edit catalogue items
 
@@ -38,3 +48,4 @@ Set `whatsappNumber` in `src/config.js` with digits only, including the country 
 - Shop by Brand with search and A–Z listing
 - Filters, sorting, search, wishlist, bag and empty states
 - Product pages and WhatsApp ordering
+- Shopping assistant that searches the catalogue first, then asks Workers AI

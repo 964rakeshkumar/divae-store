@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import BagDrawer from './BagDrawer'
 import BottomNav from './BottomNav'
+import ChatPanel from './ChatPanel'
 import Footer from './Footer'
 import Header from './Header'
 import SearchOverlay from './SearchOverlay'
@@ -31,6 +32,7 @@ export default function Layout() {
       <BottomNav />
       <BagDrawer />
       <SearchOverlay />
+      <ChatPanel />
     </>
   )
 }
